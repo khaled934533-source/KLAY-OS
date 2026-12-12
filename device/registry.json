@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "project": "KLAY OS",
+  "policy": "A device is supported only after exact-variant validation.",
+  "devices": []
+}
