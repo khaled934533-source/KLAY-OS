@@ -36,6 +36,8 @@ jobs:
           test -s design/tokens.json
           test -s device/registry.json
           test -s device/klay/README.md
+          test -s device/klay/emulator/AndroidProducts.mk
+          test -s device/klay/emulator/klay_x86_64.mk
           test -s build/README.md
           test -s apps/klay-launcher/settings.gradle.kts
           test -s apps/klay-launcher/app/build.gradle.kts
