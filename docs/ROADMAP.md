@@ -4,16 +4,18 @@
 - [x] Create the KLAY OS repository foundation.
 - [x] Define the monochrome and lightweight product direction.
 - [x] Record device bring-up requirements.
+- [x] Add a structured exact-model device registry with CI validation.
 - [ ] Define the shared AOSP platform baseline and supported Android API range.
 - [ ] Design a common device manifest and per-device configuration format.
-- [ ] Establish a device compatibility matrix and automated validation gates.
 - [ ] Identify candidate device families across multiple manufacturers; verify exact variants individually.
 
 ## Phase 1 — Common platform and interface
-- [ ] Establish the AOSP source/build workflow and reproducible build environment.
-- [ ] Produce high-fidelity lock-screen, home, app-library, quick-settings, notification, and settings designs.
-- [ ] Define typography, icon grid, spacing, animation, and accessibility rules.
-- [ ] Implement KLAY launcher, system overlays, wallpapers, icon assets, and widgets.
+- [x] Create the first executable KLAY Launcher Android application component.
+- [x] Add a GitHub Actions workflow to build and publish the launcher debug APK as an artifact.
+- [ ] Establish and validate the reproducible AOSP source/build workflow.
+- [ ] Produce high-fidelity lock-screen, app-library, quick-settings, notification, and settings designs.
+- [ ] Complete launcher icon rendering, widgets, and refined interaction states.
+- [ ] Implement KLAY System UI overlays and integrate KLAY components into an AOSP product.
 - [ ] Profile idle RAM, app launch time, battery use, and thermal behavior; optimize based on measurements.
 
 ## Phase 2 — Device integration from the start
