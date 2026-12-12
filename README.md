@@ -2,7 +2,7 @@
 
 **KLAY OS** is an AOSP-based mobile operating system project designed from day one for broad support across Android phones—not a single-device ROM.
 
-> Project status: **AOSP build bootstrap and multi-device registry validation are implemented. Generic emulator build and KLAY product integration remain in progress. No physical-phone ROM is validated or released yet.**
+> Project status: **AOSP bootstrap, device registry validation, and the first KLAY Launcher app source are in the repository. The launcher has an Android CI build pipeline; no physical-phone ROM is validated or released yet.**
 
 ## Product direction
 
@@ -20,7 +20,13 @@ KLAY OS targets broad Android-device coverage from the start. It uses a shared p
 
 The device registry at `device/registry.json` records exact targets and their validation status. CI rejects entries marked `supported` unless boot and core-hardware test evidence is present.
 
-## Build bootstrap
+## First executable component: KLAY Launcher
+
+The Android HOME launcher source is under `apps/klay-launcher/`. It includes a monochrome home screen, live clock, app search, app launching, and a Settings shortcut. GitHub Actions builds a debug APK and uploads it as a workflow artifact.
+
+This APK is an installable launcher component for testing—not a complete operating system and not a ROM. The launcher does not replace Android System UI, framework, kernel, or vendor components.
+
+## AOSP build bootstrap
 
 The repository includes scripts to initialize upstream AOSP and build a generic Android x86_64 emulator target:
 
@@ -40,16 +46,12 @@ This generic emulator target is a development baseline only. It is **not** an im
 - `docs/DEVICE_REQUIREMENTS.md` — device support requirements.
 - `design/tokens.json` — initial monochrome design tokens.
 - `device/registry.json` — exact device targets and validation states.
-- `device/klay/` — device bring-up notes and future product configuration.
+- `apps/klay-launcher/` — first Android launcher component.
 - `scripts/` — AOSP bootstrap, build, and repository validation scripts.
 - `build/` — build environment and release notes.
 
 ## Important
 
-The repository does not yet contain a completed KLAY product implementation or a flashable physical-phone ROM. Real phone builds require matching device trees, kernel sources, vendor blobs, product configurations, and target-device testing. Do not flash experimental images onto a daily-use phone.
+The repository does not yet contain a completed KLAY OS ROM or a flashable physical-phone build. Real phone builds require matching device trees, kernel sources, vendor blobs, product configurations, and target-device testing. Do not flash experimental images onto a daily-use phone.
 
 Google Play is not included automatically with AOSP. Google Mobile Services distribution requires Google's separate compatibility and licensing process.
-
-## First engineering milestone
-
-Bring up the pinned AOSP baseline on the generic emulator target, implement the KLAY product customizations, and establish a repeatable device-onboarding process.
