@@ -2,7 +2,7 @@
 
 **KLAY OS** is an AOSP-based mobile operating system project designed from day one for broad support across Android phones—not a single-device ROM.
 
-> Project status: **AOSP build bootstrap added; generic emulator build is the first engineering target. No physical-phone ROM is validated or released yet.**
+> Project status: **AOSP build bootstrap and multi-device registry validation are implemented. Generic emulator build and KLAY product integration remain in progress. No physical-phone ROM is validated or released yet.**
 
 ## Product direction
 
@@ -17,6 +17,8 @@
 ## Multi-device strategy
 
 KLAY OS targets broad Android-device coverage from the start. It uses a shared platform foundation with separate device configurations, kernels, and vendor components where required. One identical flashable image for every phone is not technically realistic: hardware, bootloader policies, partition layouts, and vendor drivers differ. Support will be declared per exact model and variant after validation.
+
+The device registry at `device/registry.json` records exact targets and their validation status. CI rejects entries marked `supported` unless boot and core-hardware test evidence is present.
 
 ## Build bootstrap
 
@@ -37,6 +39,7 @@ This generic emulator target is a development baseline only. It is **not** an im
 - `docs/ROADMAP.md` — staged multi-device engineering plan.
 - `docs/DEVICE_REQUIREMENTS.md` — device support requirements.
 - `design/tokens.json` — initial monochrome design tokens.
+- `device/registry.json` — exact device targets and validation states.
 - `device/klay/` — device bring-up notes and future product configuration.
 - `scripts/` — AOSP bootstrap, build, and repository validation scripts.
 - `build/` — build environment and release notes.
@@ -49,4 +52,4 @@ Google Play is not included automatically with AOSP. Google Mobile Services dist
 
 ## First engineering milestone
 
-Bring up the pinned AOSP baseline on the generic emulator target, then implement KLAY product customizations and establish a repeatable device-onboarding process.
+Bring up the pinned AOSP baseline on the generic emulator target, implement the KLAY product customizations, and establish a repeatable device-onboarding process.
