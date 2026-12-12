@@ -3,21 +3,19 @@
 ## Implemented in this repository
 
 - `scripts/bootstrap-aosp.sh` initializes and syncs the upstream AOSP manifest.
-- `scripts/build-aosp.sh` builds the generic Android emulator target.
+- `scripts/integrate-aosp.sh` copies the KLAY product definition into the AOSP source tree.
+- `scripts/build-aosp.sh` integrates the product, selects the KLAY lunch target, and invokes the native AOSP build.
+- `scripts/test-aosp-integration.sh` smoke-tests the product integration without downloading AOSP.
 - `scripts/check-project.sh` validates project files and metadata.
 - `scripts/validate-device-registry.py` validates exact device records and blocks unsupported compatibility claims.
-- `apps/klay-launcher/` contains the first Android HOME launcher component.
-- `.github/workflows/launcher-android.yml` builds the launcher debug APK and uploads it as a GitHub Actions artifact.
 
-## Launcher APK
-
-The Android CI workflow runs when launcher sources change or when manually dispatched. On success, download the artifact named `KLAY-Launcher-debug` from that workflow run. The APK is for installing and testing the launcher application on Android. It is not a system image or a flashable ROM.
+KLAY OS is built as a native AOSP system image. This repository intentionally does not treat a standalone launcher APK as the operating system.
 
 ## AOSP host requirements
 
 AOSP builds require a supported 64-bit Linux environment and the host packages, compiler/toolchain dependencies, RAM, and disk space specified by the selected AOSP release. The source checkout and build output are large. A typical 16 GB laptop should not be treated as a reliable full AOSP build host; use a suitably provisioned Linux build machine.
 
-## Generic AOSP build
+## KLAY AOSP product build
 
 From the repository root:
 
@@ -30,10 +28,10 @@ Optional environment variables:
 
 - `KLAY_AOSP_DIR`: AOSP checkout directory (default: `.aosp` in the repository).
 - `KLAY_AOSP_TAG`: upstream AOSP tag (default: `android-15.0.0_r1`).
-- `KLAY_BUILD_TARGET`: lunch target (default: `aosp_x86_64-userdebug`).
+- `KLAY_BUILD_TARGET`: lunch target (default: `klay_x86_64-userdebug`).
 - `JOBS`: parallel build/sync jobs (default: detected CPU count).
 
-The generic emulator target is a development baseline, not a physical-phone ROM.
+The KLAY x86_64 emulator product is a native AOSP system build target, not a physical-phone ROM.
 
 ## Physical device integration
 
