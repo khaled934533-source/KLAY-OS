@@ -1,0 +1,8 @@
+# AOSP source and build output
+.aosp/
+out/
+.repo/
+*.img
+*.zip
+*.apk
+*.log
