@@ -2,7 +2,7 @@
 
 **KLAY OS** is an AOSP-based mobile operating system project designed from day one for broad support across Android phones—not a single-device ROM.
 
-> Project status: **AOSP bootstrap, device registry validation, and the first KLAY Launcher app source are in the repository. The launcher has an Android CI build pipeline; no physical-phone ROM is validated or released yet.**
+> Project status: **AOSP bootstrap, a registered KLAY x86_64 emulator product, device registry validation, and the first KLAY Launcher app source are in the repository. The launcher has an Android CI build pipeline; no physical-phone ROM is validated or released yet.**
 
 ## Product direction
 
@@ -28,7 +28,7 @@ This APK is an installable launcher component for testing—not a complete opera
 
 ## AOSP build bootstrap
 
-The repository includes scripts to initialize upstream AOSP and build a generic Android x86_64 emulator target:
+The repository includes scripts to initialize upstream AOSP and build the registered KLAY-branded x86_64 emulator product:
 
 ```bash
 bash scripts/bootstrap-aosp.sh
@@ -37,7 +37,7 @@ bash scripts/build-aosp.sh
 
 The bootstrap pins the initial source baseline to `android-15.0.0_r1` by default. Override it with `KLAY_AOSP_TAG` if the project baseline is intentionally changed. Set `KLAY_AOSP_DIR` to place the large AOSP checkout outside this repository.
 
-This generic emulator target is a development baseline only. It is **not** an image for an arbitrary physical phone and does not prove hardware support.
+The `klay_x86_64-userdebug` product inherits the upstream AOSP x86_64 emulator configuration and applies KLAY product identity. This emulator target is a development baseline only. It is **not** an image for an arbitrary physical phone and does not prove hardware support.
 
 ## Repository map
 
