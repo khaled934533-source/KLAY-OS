@@ -6,6 +6,7 @@ python3 -m json.tool "$ROOT_DIR/device/registry.json" >/dev/null
 python3 "$ROOT_DIR/scripts/validate-device-registry.py"
 bash -n "$ROOT_DIR/scripts/bootstrap-aosp.sh"
 bash -n "$ROOT_DIR/scripts/build-aosp.sh"
+bash -n "$ROOT_DIR/scripts/integrate-aosp.sh"
 test -s "$ROOT_DIR/README.md"
 test -s "$ROOT_DIR/docs/PRODUCT_VISION.md"
 test -s "$ROOT_DIR/docs/DEVICE_REQUIREMENTS.md"
