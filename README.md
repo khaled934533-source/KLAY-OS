@@ -20,11 +20,11 @@ KLAY OS targets broad Android-device coverage from the start. It uses a shared p
 
 ## Build bootstrap
 
-The repository now includes scripts to initialize upstream AOSP and build a generic Android x86_64 emulator target:
+The repository includes scripts to initialize upstream AOSP and build a generic Android x86_64 emulator target:
 
 ```bash
-scripts/bootstrap-aosp.sh
-scripts/build-aosp.sh
+bash scripts/bootstrap-aosp.sh
+bash scripts/build-aosp.sh
 ```
 
 The bootstrap pins the initial source baseline to `android-15.0.0_r1` by default. Override it with `KLAY_AOSP_TAG` if the project baseline is intentionally changed. Set `KLAY_AOSP_DIR` to place the large AOSP checkout outside this repository.
