@@ -25,6 +25,8 @@ jobs:
           bash -n scripts/bootstrap-aosp.sh
           bash -n scripts/build-aosp.sh
           bash -n scripts/integrate-aosp.sh
+          bash -n scripts/test-aosp-integration.sh
+          bash scripts/test-aosp-integration.sh
           bash -n scripts/check-project.sh
           bash scripts/check-project.sh
 
@@ -40,6 +42,7 @@ jobs:
           test -s device/klay/emulator/AndroidProducts.mk
           test -s device/klay/emulator/klay_x86_64.mk
           test -s scripts/integrate-aosp.sh
+          test -s scripts/test-aosp-integration.sh
           test -s build/README.md
           test -s apps/klay-launcher/settings.gradle.kts
           test -s apps/klay-launcher/app/build.gradle.kts
