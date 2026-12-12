@@ -22,7 +22,7 @@ jobs:
           bash -n scripts/bootstrap-aosp.sh
           bash -n scripts/build-aosp.sh
           bash -n scripts/check-project.sh
-          scripts/check-project.sh
+          bash scripts/check-project.sh
 
       - name: Check required project files
         run: |
