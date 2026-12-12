@@ -14,10 +14,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Validate design tokens
-        run: python3 -m json.tool design/tokens.json > /dev/null
+      - name: Validate design tokens and device registry
+        run: |
+          python3 -m json.tool design/tokens.json > /dev/null
+          python3 -m json.tool device/registry.json > /dev/null
+          python3 scripts/validate-device-registry.py
 
-      - name: Validate shell scripts
+      - name: Validate shell scripts and repository
         run: |
           bash -n scripts/bootstrap-aosp.sh
           bash -n scripts/build-aosp.sh
@@ -31,5 +34,6 @@ jobs:
           test -s docs/ROADMAP.md
           test -s docs/DEVICE_REQUIREMENTS.md
           test -s design/tokens.json
+          test -s device/registry.json
           test -s device/klay/README.md
           test -s build/README.md
