@@ -3,7 +3,7 @@ set -Eeuo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 WORKSPACE="${KLAY_AOSP_DIR:-$ROOT_DIR/.aosp}"
-TARGET="${KLAY_BUILD_TARGET:-aosp_x86_64-userdebug}"
+TARGET="${KLAY_BUILD_TARGET:-klay_x86_64-userdebug}"
 JOBS="${JOBS:-$(nproc)}"
 
 if [[ ! -f "$WORKSPACE/build/envsetup.sh" ]]; then
@@ -19,5 +19,5 @@ m -j"$JOBS"
 
 echo
 echo "AOSP build completed for target: $TARGET"
-echo "This is the generic Android emulator target, not a flashable image for a physical phone."
+echo "This is the KLAY x86_64 emulator product, not a flashable image for a physical phone."
 echo "Build output is under: $WORKSPACE/out/"
