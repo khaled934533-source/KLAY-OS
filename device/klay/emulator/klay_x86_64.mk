@@ -1,0 +1,14 @@
+# KLAY OS development product for the upstream AOSP x86_64 emulator.
+# This is a reproducible platform target, not a physical-phone device tree.
+
+$(call inherit-product, $(SRC_TARGET_DIR)/product/aosp_x86_64.mk)
+
+PRODUCT_NAME := klay_x86_64
+PRODUCT_DEVICE := generic_x86_64
+PRODUCT_BRAND := KLAY
+PRODUCT_MODEL := KLAY OS Emulator
+PRODUCT_MANUFACTURER := KLAY
+PRODUCT_CHARACTERISTICS := emulator
+
+PRODUCT_BUILD_PROP_OVERRIDES += \
+    DeviceProduct=klay_x86_64
