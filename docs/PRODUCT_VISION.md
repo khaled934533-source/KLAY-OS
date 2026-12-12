@@ -2,13 +2,33 @@
 
 ## Identity
 
-KLAY OS should feel calm, precise, premium, and unmistakably its own. The interface is monochrome by default: near-black surfaces, crisp white typography, and restrained grey hierarchy.
+KLAY OS should feel calm, precise, premium, lightweight, and unmistakably its own. The interface is monochrome by default: near-black surfaces, crisp white typography, and restrained grey hierarchy.
+
+## Multi-device principle
+
+Broad Android-device support is a first-class architectural requirement from the beginning, not a later expansion phase. KLAY OS will maintain:
+
+- **Shared platform layer:** common AOSP base, KLAY framework customizations, system applications, visual language, and update policy.
+- **Hardware adaptation layer:** device-specific kernel, hardware abstraction implementations, vendor components, partition configuration, and boot integration.
+- **Device profiles:** explicit model/variant metadata and build targets, with compatibility status tracked per device.
+- **Common validation suite:** repeatable checks for boot, telephony, connectivity, camera, audio, sensors, power, security, and OTA behavior.
+
+A single universal image for every Android phone is not technically realistic. The goal is one coherent OS platform that can produce validated device-specific builds wherever the hardware and bootloader permit it.
+
+## Lightweight principles
+
+1. Keep default background services to the minimum needed for core functions.
+2. Avoid heavy blur, continuous animation, and unnecessary visual effects.
+3. Prefer efficient system components and measured memory use.
+4. Preserve Android security, permission controls, encryption, and verified boot where supported.
+5. Provide reduced-motion and accessible display options.
+6. Measure battery, memory, thermal behavior, and responsiveness on each supported device; do not claim performance gains without testing.
 
 ## Visual principles
 
 1. **OLED-first dark canvas** — use near-black backgrounds without making every surface visually flat.
 2. **White as the signal** — primary actions and important information use clean white.
-3. **Depth through layers** — distinguish surfaces with spacing, subtle tonal shifts, blur where supported, and restrained shadows.
+3. **Depth through layers** — distinguish surfaces with spacing and subtle tonal shifts; use blur sparingly.
 4. **Typography before decoration** — clear hierarchy, generous spacing, consistent alignment.
 5. **Motion with purpose** — short, coherent transitions; avoid excessive bounce or decorative animation.
 6. **Accessibility** — readable contrast, scalable text, touch targets, and reduced-motion support.
