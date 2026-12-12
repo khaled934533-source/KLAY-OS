@@ -20,7 +20,11 @@ KLAY OS targets broad Android-device coverage from the start. It uses a shared p
 
 The device registry at `device/registry.json` records exact targets and their validation status. CI rejects entries marked `supported` unless boot and core-hardware test evidence is present.
 
-## Native operating-system development\n\nKLAY OS is built as an AOSP product. The system image—not a separately installed launcher APK—is the deliverable. Product configuration, framework/SystemUI integration, platform services, and per-device hardware support are developed and built inside the AOSP source tree.\n\n## AOSP build bootstrap
+## Native operating-system development
+
+KLAY OS is built as an AOSP product. The system image—not a separately installed launcher APK—is the deliverable. Product configuration, framework/SystemUI integration, platform services, and per-device hardware support are developed and built inside the AOSP source tree.
+
+## AOSP build bootstrap
 
 The repository includes scripts to initialize upstream AOSP, integrate the KLAY product into that source tree, and build the registered KLAY-branded x86_64 emulator product:
 
@@ -40,7 +44,6 @@ The `klay_x86_64-userdebug` product inherits the upstream AOSP x86_64 emulator c
 - `docs/DEVICE_REQUIREMENTS.md` — device support requirements.
 - `design/tokens.json` — initial monochrome design tokens.
 - `device/registry.json` — exact device targets and validation states.
-- `apps/klay-launcher/` — first Android launcher component.
 - `scripts/` — AOSP bootstrap, product integration, build, and repository validation scripts.
 - `build/` — build environment and release notes.
 
