@@ -1,40 +1,46 @@
 # KLAY OS Engineering Roadmap
 
-## Phase 0 — Project foundation
+## Phase 0 — Shared multi-device foundation
 - [x] Create the KLAY OS repository foundation.
-- [x] Define the monochrome product direction.
+- [x] Define the monochrome and lightweight product direction.
 - [x] Record device bring-up requirements.
-- [ ] Confirm exact target phone and regional variant.
-- [ ] Check bootloader unlock policy and AOSP device-tree availability.
+- [ ] Define the shared AOSP platform baseline and supported Android API range.
+- [ ] Design a common device manifest and per-device configuration format.
+- [ ] Establish a device compatibility matrix and automated validation gates.
+- [ ] Identify candidate device families across multiple manufacturers; verify exact variants individually.
 
-## Phase 1 — Interface system
+## Phase 1 — Common platform and interface
+- [ ] Establish the AOSP source/build workflow and reproducible build environment.
 - [ ] Produce high-fidelity lock-screen, home, app-library, quick-settings, notification, and settings designs.
 - [ ] Define typography, icon grid, spacing, animation, and accessibility rules.
-- [ ] Implement the KLAY launcher as an Android system application.
-- [ ] Implement KLAY wallpapers, icon assets, and widgets.
+- [ ] Implement KLAY launcher, system overlays, wallpapers, icon assets, and widgets.
+- [ ] Profile idle RAM, app launch time, battery use, and thermal behavior; optimize based on measurements.
 
-## Phase 2 — AOSP integration
-- [ ] Select an AOSP release compatible with the target device.
-- [ ] Add device tree, kernel, vendor blobs, and product configuration.
-- [ ] Integrate KLAY overlays and system applications.
-- [ ] Build and boot an emulator or supported reference target.
+## Phase 2 — Device integration from the start
+- [ ] Create a repeatable device-onboarding template.
+- [ ] Add a separate product configuration for each exact supported model/variant.
+- [ ] Integrate the matching device tree, kernel source/configuration, vendor blobs, and hardware interfaces.
+- [ ] Track bootloader unlockability, partition scheme, firmware prerequisites, and recovery path per device.
+- [ ] Build a device matrix spanning available chipsets and manufacturers; never assume family-level compatibility.
+- [ ] Keep shared platform changes separate from device-specific adaptations.
 
 ## Phase 3 — Platform features
-- [ ] Validate Android app installation and runtime compatibility.
+- [ ] Validate Android app installation and runtime compatibility on every supported target.
 - [ ] Validate APK sideloading through Android's package installer.
-- [ ] Implement KLAY Store only after package signing, update, and malware-review design is defined.
-- [ ] Validate permissions, verified boot, encryption, OTA, and rollback behavior.
+- [ ] Design KLAY Store package signing, update verification, and app safety review before implementation.
+- [ ] Validate permissions, verified boot, encryption, OTA, and rollback behavior per device.
 
 ## Phase 4 — Device validation
 - [ ] Test calls, mobile data, Wi-Fi, Bluetooth, GPS, camera, audio, sensors, biometrics, and charging.
-- [ ] Run Android Compatibility Test Suite (CTS) and relevant vendor tests.
-- [ ] Fix stability, thermal, battery, and performance issues.
+- [ ] Run Android Compatibility Test Suite (CTS) and relevant vendor tests where applicable.
+- [ ] Run stability, thermal, battery, memory, and performance tests on each exact device variant.
+- [ ] Publish a clear compatibility status for every device: experimental, testing, supported, or unsupported.
 
 ## Phase 5 — Release
-- [ ] Produce signed, reproducible build artifacts.
-- [ ] Publish checksums, release notes, known issues, and recovery instructions.
-- [ ] Distribute only for explicitly supported device variants.
+- [ ] Produce signed, reproducible build artifacts for each supported device target.
+- [ ] Publish checksums, release notes, known issues, firmware prerequisites, and recovery instructions.
+- [ ] Distribute only images that match explicitly listed device variants.
 
 ## Release gates
 
-A build must not be called **bootable** until it has successfully booted on its intended target. It must not be called **daily-driver ready** until core hardware, security, update, and stability testing passes.
+A build must not be called **bootable** until it has successfully booted on its intended target. It must not be called **daily-driver ready** until core hardware, security, update, and stability testing passes. Support for one model never implies support for every model in the same product family.
