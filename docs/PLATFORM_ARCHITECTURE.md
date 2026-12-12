@@ -1,0 +1,45 @@
+# KLAY OS platform architecture
+
+## Shared platform
+
+KLAY OS is developed as a source-based Android platform derived from AOSP.
+The shared platform owns common framework changes, product policy, default
+configuration, first-party system components, security policy, and release
+engineering.
+
+The initial source baseline is Android 15 tag `android-15.0.0_r1`. A baseline
+change must update the bootstrap default and this document together, then pass
+the repository checks and a clean source/build validation.
+
+## Product layers
+
+1. **Shared platform** — common KLAY behavior that should not depend on a phone.
+2. **Product configuration** — packages, product properties, resource overlays,
+   and feature declarations for a build target.
+3. **Device configuration** — exact model/variant configuration, board settings,
+   partition layout, boot image integration, and device-specific init.
+4. **Hardware dependencies** — kernel source/configuration, firmware, vendor
+   interfaces, and proprietary blobs where legally and technically required.
+5. **Validation profile** — boot, radio, connectivity, camera, audio, sensors,
+   encryption, update, and compatibility test evidence.
+
+## Current target
+
+`device/klay/emulator` registers `klay_x86_64-userdebug`, an AOSP emulator
+product used to validate the shared source and KLAY product identity. It is not
+a physical-phone port and must never be listed as phone support.
+
+## Device support policy
+
+Every physical target must have its own exact manufacturer, model, regional
+variant, codename, chipset, bootloader state, partition layout, kernel source,
+device tree, and vendor dependency record. A family name is not sufficient.
+The registry validator blocks a target from being marked `supported` until
+boot and core-hardware evidence are recorded.
+
+## Security and distribution
+
+Release builds must use controlled signing keys, verified boot integration,
+reproducible build metadata, checksums, and a documented recovery path. Private
+signing keys must never be committed to this repository. Google Mobile Services
+are not part of the AOSP baseline and require separate Google approval.
