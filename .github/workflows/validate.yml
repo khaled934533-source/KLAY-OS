@@ -1,0 +1,44 @@
+name: Validate KLAY OS foundation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate design tokens and device registry
+        run: |
+          python3 -m json.tool design/tokens.json > /dev/null
+          python3 -m json.tool device/registry.json > /dev/null
+          python3 scripts/validate-device-registry.py
+
+      - name: Validate shell scripts and product integration
+        run: |
+          bash -n scripts/bootstrap-aosp.sh
+          bash -n scripts/build-aosp.sh
+          bash -n scripts/integrate-aosp.sh
+          bash -n scripts/test-aosp-integration.sh
+          bash scripts/test-aosp-integration.sh
+          bash scripts/check-project.sh
+
+      - name: Check required native AOSP files
+        run: |
+          test -s README.md
+          test -s docs/PRODUCT_VISION.md
+          test -s docs/ROADMAP.md
+          test -s docs/DEVICE_REQUIREMENTS.md
+          test -s docs/PLATFORM_ARCHITECTURE.md
+          test -s design/tokens.json
+          test -s device/registry.json
+          test -s device/klay/emulator/AndroidProducts.mk
+          test -s device/klay/emulator/klay_x86_64.mk
+          test -s scripts/integrate-aosp.sh
+          test -s scripts/test-aosp-integration.sh
