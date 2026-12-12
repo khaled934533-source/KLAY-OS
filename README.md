@@ -2,7 +2,7 @@
 
 **KLAY OS** is an AOSP-based mobile operating system project designed from day one for broad support across Android phones—not a single-device ROM.
 
-> Project status: **Foundation / multi-device architecture planning; no flashable builds yet**
+> Project status: **AOSP build bootstrap added; generic emulator build is the first engineering target. No physical-phone ROM is validated or released yet.**
 
 ## Product direction
 
@@ -16,7 +16,20 @@
 
 ## Multi-device strategy
 
-KLAY OS targets a broad range of Android devices from the start. It will use a shared platform foundation with separate device configurations, kernels, and vendor components where required. There is no honest way to promise one identical flashable image for every phone: hardware, bootloader policies, partition layouts, and vendor drivers differ. Support will be declared per exact model and variant after validation.
+KLAY OS targets broad Android-device coverage from the start. It uses a shared platform foundation with separate device configurations, kernels, and vendor components where required. One identical flashable image for every phone is not technically realistic: hardware, bootloader policies, partition layouts, and vendor drivers differ. Support will be declared per exact model and variant after validation.
+
+## Build bootstrap
+
+The repository now includes scripts to initialize upstream AOSP and build a generic Android x86_64 emulator target:
+
+```bash
+scripts/bootstrap-aosp.sh
+scripts/build-aosp.sh
+```
+
+The bootstrap pins the initial source baseline to `android-15.0.0_r1` by default. Override it with `KLAY_AOSP_TAG` if the project baseline is intentionally changed. Set `KLAY_AOSP_DIR` to place the large AOSP checkout outside this repository.
+
+This generic emulator target is a development baseline only. It is **not** an image for an arbitrary physical phone and does not prove hardware support.
 
 ## Repository map
 
@@ -25,14 +38,15 @@ KLAY OS targets a broad range of Android devices from the start. It will use a s
 - `docs/DEVICE_REQUIREMENTS.md` — device support requirements.
 - `design/tokens.json` — initial monochrome design tokens.
 - `device/klay/` — device bring-up notes and future product configuration.
+- `scripts/` — AOSP bootstrap, build, and repository validation scripts.
 - `build/` — build environment and release notes.
 
 ## Important
 
-This repository is the project foundation, not a flashable ROM yet. Real phone builds require matching device trees, kernel sources, vendor blobs, product configurations, and a reproducible AOSP build environment. Do not flash experimental images onto a daily-use phone.
+The repository does not yet contain a completed KLAY product implementation or a flashable physical-phone ROM. Real phone builds require matching device trees, kernel sources, vendor blobs, product configurations, and target-device testing. Do not flash experimental images onto a daily-use phone.
 
 Google Play is not included automatically with AOSP. Google Mobile Services distribution requires Google's separate compatibility and licensing process.
 
 ## First engineering milestone
 
-Define the shared multi-device architecture and a repeatable device-onboarding process before claiming support for any phone.
+Bring up the pinned AOSP baseline on the generic emulator target, then implement KLAY product customizations and establish a repeatable device-onboarding process.
