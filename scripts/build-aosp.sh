@@ -11,6 +11,8 @@ if [[ ! -f "$WORKSPACE/build/envsetup.sh" ]]; then
   exit 1
 fi
 
+bash "$ROOT_DIR/scripts/integrate-aosp.sh"
+
 cd "$WORKSPACE"
 # shellcheck disable=SC1091
 source build/envsetup.sh
