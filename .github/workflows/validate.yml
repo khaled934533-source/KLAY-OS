@@ -37,3 +37,7 @@ jobs:
           test -s device/registry.json
           test -s device/klay/README.md
           test -s build/README.md
+          test -s apps/klay-launcher/settings.gradle.kts
+          test -s apps/klay-launcher/app/build.gradle.kts
+          test -s apps/klay-launcher/app/src/main/AndroidManifest.xml
+          test -s apps/klay-launcher/app/src/main/java/com/klay/launcher/MainActivity.kt
