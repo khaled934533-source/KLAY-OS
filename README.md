@@ -2,7 +2,7 @@
 
 **KLAY OS** is an AOSP-based mobile operating system project designed from day one for broad support across Android phones—not a single-device ROM.
 
-> Project status: **AOSP bootstrap, a registered KLAY x86_64 emulator product, device registry validation, and the first KLAY Launcher app source are in the repository. The launcher has an Android CI build pipeline; no physical-phone ROM is validated or released yet.**
+> Project status: **Native AOSP product foundation and device integration tooling are in the repository. No complete system image has yet been built, booted, or released.**
 
 ## Product direction
 
@@ -20,15 +20,9 @@ KLAY OS targets broad Android-device coverage from the start. It uses a shared p
 
 The device registry at `device/registry.json` records exact targets and their validation status. CI rejects entries marked `supported` unless boot and core-hardware test evidence is present.
 
-## First executable component: KLAY Launcher
+## Native operating-system development\n\nKLAY OS is built as an AOSP product. The system image—not a separately installed launcher APK—is the deliverable. Product configuration, framework/SystemUI integration, platform services, and per-device hardware support are developed and built inside the AOSP source tree.\n\n## AOSP build bootstrap
 
-The Android HOME launcher source is under `apps/klay-launcher/`. It includes a monochrome home screen, live clock, app search, app launching, and a Settings shortcut. GitHub Actions builds a debug APK and uploads it as a workflow artifact.
-
-This APK is an installable launcher component for testing—not a complete operating system and not a ROM. The launcher does not replace Android System UI, framework, kernel, or vendor components.
-
-## AOSP build bootstrap
-
-The repository includes scripts to initialize upstream AOSP and build the registered KLAY-branded x86_64 emulator product:
+The repository includes scripts to initialize upstream AOSP, integrate the KLAY product into that source tree, and build the registered KLAY-branded x86_64 emulator product:
 
 ```bash
 bash scripts/bootstrap-aosp.sh
@@ -47,7 +41,7 @@ The `klay_x86_64-userdebug` product inherits the upstream AOSP x86_64 emulator c
 - `design/tokens.json` — initial monochrome design tokens.
 - `device/registry.json` — exact device targets and validation states.
 - `apps/klay-launcher/` — first Android launcher component.
-- `scripts/` — AOSP bootstrap, build, and repository validation scripts.
+- `scripts/` — AOSP bootstrap, product integration, build, and repository validation scripts.
 - `build/` — build environment and release notes.
 
 ## Important
