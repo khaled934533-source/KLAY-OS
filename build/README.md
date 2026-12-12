@@ -16,8 +16,8 @@ AOSP builds require a supported 64-bit Linux environment and the host packages, 
 From the repository root:
 
 ```bash
-scripts/bootstrap-aosp.sh
-scripts/build-aosp.sh
+bash scripts/bootstrap-aosp.sh
+bash scripts/build-aosp.sh
 ```
 
 Optional environment variables:
