@@ -12,3 +12,9 @@ PRODUCT_CHARACTERISTICS := emulator
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
     DeviceProduct=klay_x86_64
+
+# Product identity exposed by the installed KLAY platform.
+PRODUCT_SYSTEM_PROPERTIES += \
+    ro.klay.os.name=KLAY_OS \
+    ro.klay.os.version=0.1-dev \
+    ro.klay.os.channel=development
