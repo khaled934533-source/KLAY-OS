@@ -2,6 +2,8 @@
 set -Eeuo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 python3 -m json.tool "$ROOT_DIR/design/tokens.json" >/dev/null
+python3 -m json.tool "$ROOT_DIR/device/registry.json" >/dev/null
+python3 "$ROOT_DIR/scripts/validate-device-registry.py"
 bash -n "$ROOT_DIR/scripts/bootstrap-aosp.sh"
 bash -n "$ROOT_DIR/scripts/build-aosp.sh"
 test -s "$ROOT_DIR/README.md"
