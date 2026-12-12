@@ -5,16 +5,17 @@
 - [x] Define the monochrome and lightweight product direction.
 - [x] Record device bring-up requirements.
 - [x] Add a structured exact-model device registry with CI validation.
-- [x] Define the initial AOSP Android 15 source baseline.\n- [x] Register a KLAY-branded x86_64 emulator product.
+- [x] Define the initial AOSP Android 15 source baseline.
+- [x] Register a KLAY-branded x86_64 emulator product.
 - [ ] Design a common device manifest and per-device configuration format.
 - [ ] Identify candidate device families across multiple manufacturers; verify exact variants individually.
 
 ## Phase 1 — Common platform and interface
-- [x] Create the first executable KLAY Launcher Android application component.
-- [x] Add a GitHub Actions workflow to build and publish the launcher debug APK as an artifact.
+- [x] Add a script that integrates the KLAY product definition into a synced AOSP source tree.
+- [x] Add an automated smoke test for product integration.
 - [ ] Establish and validate the reproducible AOSP source/build workflow with a clean full-source build.
 - [ ] Produce high-fidelity lock-screen, app-library, quick-settings, notification, and settings designs.
-- [ ] Complete launcher icon rendering, widgets, and refined interaction states.
+- [ ] Customize the native AOSP Launcher3 experience as part of the system image.
 - [ ] Implement KLAY System UI overlays and integrate KLAY components into an AOSP product.
 - [ ] Profile idle RAM, app launch time, battery use, and thermal behavior; optimize based on measurements.
 
