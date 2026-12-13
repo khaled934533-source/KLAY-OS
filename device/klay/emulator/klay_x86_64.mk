@@ -16,6 +16,10 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
 # Native framework resources shipped inside the KLAY system image.
 PRODUCT_PACKAGE_OVERLAYS += device/klay/emulator/overlay
 
+# Branded boot animation generated during AOSP product integration.
+PRODUCT_COPY_FILES += \
+    device/klay/emulator/bootanimation/bootanimation.zip:system/media/bootanimation.zip
+
 # Product identity exposed by the installed KLAY platform.
 PRODUCT_SYSTEM_PROPERTIES += \
     ro.klay.os.name=KLAY_OS \
