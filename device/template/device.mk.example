@@ -1,0 +1,16 @@
+# Example only; not buildable until all target-specific packages and paths are verified.
+# Include the device-specific configuration and vendor makefiles only after
+# confirming they match the exact hardware variant.
+
+PRODUCT_NAME := REPLACE_PRODUCT_NAME
+PRODUCT_DEVICE := REPLACE_CODENAME
+PRODUCT_BRAND := REPLACE_MANUFACTURER
+PRODUCT_MODEL := REPLACE_EXACT_MODEL
+PRODUCT_MANUFACTURER := REPLACE_MANUFACTURER
+
+# Add only packages that exist in the selected AOSP source baseline.
+# PRODUCT_PACKAGES += \
+#     REPLACE_VERIFIED_DEVICE_COMPONENT
+
+# Add a device overlay only after validating its resources against AOSP.
+# DEVICE_PACKAGE_OVERLAYS += device/REPLACE_VENDOR/REPLACE_CODENAME/overlay
