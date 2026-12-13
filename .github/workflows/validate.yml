@@ -19,6 +19,7 @@ jobs:
           python3 -m json.tool design/tokens.json > /dev/null
           python3 -m json.tool device/registry.json > /dev/null
           python3 scripts/validate-device-registry.py
+          python3 -c "import xml.etree.ElementTree as ET; ET.parse('device/klay/emulator/overlay/frameworks/base/core/res/res/values/config.xml')"
 
       - name: Validate shell scripts and product integration
         run: |
@@ -40,5 +41,6 @@ jobs:
           test -s device/registry.json
           test -s device/klay/emulator/AndroidProducts.mk
           test -s device/klay/emulator/klay_x86_64.mk
+          test -s device/klay/emulator/overlay/frameworks/base/core/res/res/values/config.xml
           test -s scripts/integrate-aosp.sh
           test -s scripts/test-aosp-integration.sh
