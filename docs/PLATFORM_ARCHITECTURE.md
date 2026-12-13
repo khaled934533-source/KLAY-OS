@@ -25,13 +25,14 @@ the repository checks and a clean source/build validation.
 
 ## Current native integration
 
-The emulator product includes native framework, SystemUI, and Launcher3 resource overlays.
+The emulator product includes native framework, SystemUI, Launcher3, and Settings resource overlays.
 The framework overlay at
 `device/klay/emulator/overlay/frameworks/base/core/res/res/values/config.xml`
 selects Android's native dark UI mode as the initial default while leaving
 day/night mode changes unlocked for the user. The SystemUI overlay at
 `device/klay/emulator/overlay/packages/SystemUI/res/values/colors.xml` sets
 neutral system-bar, clock, notification, and navigation-indicator colors.
+The Launcher3 overlay applies a first-pass monochrome palette to folders, popups, and workspace indicators. The Settings overlay neutralizes dashboard category colors and selected search and setup surfaces. These are resource-level styling passes, not a finished redesign.
 The product makefile registers these resources through
 `PRODUCT_PACKAGE_OVERLAYS`, so they are part of the system product build rather
 than a separately installed app.
