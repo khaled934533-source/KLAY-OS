@@ -13,6 +13,9 @@ PRODUCT_CHARACTERISTICS := emulator
 PRODUCT_BUILD_PROP_OVERRIDES += \
     DeviceProduct=klay_x86_64
 
+# Native framework resources shipped inside the KLAY system image.
+PRODUCT_PACKAGE_OVERLAYS += device/klay/emulator/overlay
+
 # Product identity exposed by the installed KLAY platform.
 PRODUCT_SYSTEM_PROPERTIES += \
     ro.klay.os.name=KLAY_OS \
