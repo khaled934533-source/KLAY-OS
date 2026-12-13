@@ -21,6 +21,8 @@ jobs:
           python3 -m json.tool device/template/device-entry.json.example > /dev/null
           python3 scripts/validate-device-registry.py
           python3 scripts/validate-device-registry.py device/template/device-entry.json.example
+          python3 scripts/test-device-registry.py
+          python3 -m py_compile scripts/test-device-registry.py
           python3 scripts/validate-overlays.py
           python3 -m py_compile scripts/generate-bootanimation.py scripts/generate-wallpaper.py
 
@@ -63,3 +65,4 @@ jobs:
           test -s scripts/integrate-aosp.sh
           test -s scripts/test-aosp-integration.sh
           test -s scripts/validate-overlays.py
+          test -s scripts/test-device-registry.py
