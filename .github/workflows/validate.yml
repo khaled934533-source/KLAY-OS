@@ -25,6 +25,7 @@ jobs:
         run: |
           bash -n scripts/bootstrap-aosp.sh
           bash -n scripts/build-aosp.sh
+          bash -n scripts/run-emulator.sh
           bash -n scripts/integrate-aosp.sh
           bash -n scripts/test-aosp-integration.sh
           bash scripts/test-aosp-integration.sh
