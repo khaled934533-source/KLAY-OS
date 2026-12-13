@@ -18,6 +18,7 @@
 - [x] Define the native interface behavior and accessibility contract for lock screen, Quick Settings, notifications, Launcher3, and Settings.
 - [ ] Produce high-fidelity screen layouts and implement the corresponding native SystemUI/Launcher3 interactions.
 - [x] Add the first verified monochrome Launcher3 resource overlay to the native system product.
+- [x] Extend Launcher3's dark workspace, widget picker, and Material surface tokens with a monochrome palette.
 - [x] Add the first verified monochrome Settings resource overlay to the native system product.
 - [ ] Customize Launcher3 layout, icon treatment, search, app library, and interaction behavior.
 - [x] Add first-pass native SystemUI monochrome resource overlays to the AOSP product, including notification shade, keyguard affordances, navigation, recents, and volume surfaces.
