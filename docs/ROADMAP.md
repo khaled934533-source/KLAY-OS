@@ -19,7 +19,7 @@
 - [x] Add the first verified monochrome Launcher3 resource overlay to the native system product.
 - [x] Add the first verified monochrome Settings resource overlay to the native system product.
 - [ ] Customize Launcher3 layout, icon treatment, search, app library, and interaction behavior.
-- [x] Add first-pass native SystemUI monochrome resource overlays to the AOSP product.
+- [x] Add first-pass native SystemUI monochrome resource overlays to the AOSP product, including notification shade, keyguard affordances, navigation, recents, and volume surfaces.
 - [ ] Redesign quick-settings layout, tiles, notification shade, and lock-screen behavior.
 - [ ] Profile idle RAM, app launch time, battery use, and thermal behavior; optimize based on measurements.
 
