@@ -4,6 +4,7 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 python3 -m json.tool "$ROOT_DIR/design/tokens.json" >/dev/null
 python3 -m json.tool "$ROOT_DIR/device/registry.json" >/dev/null
 python3 "$ROOT_DIR/scripts/validate-device-registry.py"
+python3 "$ROOT_DIR/scripts/validate-device-registry.py" "$ROOT_DIR/device/template/device-entry.json.example"
 python3 "$ROOT_DIR/scripts/validate-overlays.py"
 python3 -m py_compile "$ROOT_DIR/scripts/generate-bootanimation.py" "$ROOT_DIR/scripts/generate-wallpaper.py"
 bash -n "$ROOT_DIR/scripts/check-build-host.sh"
