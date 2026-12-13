@@ -11,7 +11,9 @@ KLAY_AOSP_DIR="$TMP_DIR" bash "$ROOT_DIR/scripts/integrate-aosp.sh"
 BOOTANIMATION="$TMP_DIR/device/klay/emulator/bootanimation/bootanimation.zip"
 test -s "$BOOTANIMATION"
 unzip -t "$BOOTANIMATION" >/dev/null
-test "$(unzip -Z1 "$BOOTANIMATION" | grep -Ec '^part0/[0-9]{5}\.png
+FRAME_COUNT="$(unzip -Z1 "$BOOTANIMATION" | grep -c '^part0/')"
+test "$FRAME_COUNT" -eq 24
+test "$(unzip -p "$BOOTANIMATION" desc.txt | sed -n '1p')" = "480 960 24"
 
 PRODUCT_DIR="$TMP_DIR/device/klay/emulator"
 test -s "$PRODUCT_DIR/AndroidProducts.mk"
