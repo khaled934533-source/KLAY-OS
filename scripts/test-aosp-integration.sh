@@ -14,6 +14,9 @@ unzip -t "$BOOTANIMATION" >/dev/null
 FRAME_COUNT="$(unzip -Z1 "$BOOTANIMATION" | grep -c '^part0/')"
 test "$FRAME_COUNT" -eq 24
 test "$(unzip -p "$BOOTANIMATION" desc.txt | sed -n '1p')" = "480 960 24"
+WALLPAPER="$TMP_DIR/device/klay/emulator/overlay/frameworks/base/core/res/res/drawable-nodpi/default_wallpaper.png"
+test -s "$WALLPAPER"
+file "$WALLPAPER" | grep -q "PNG image data, 1080 x 2400"
 
 PRODUCT_DIR="$TMP_DIR/device/klay/emulator"
 test -s "$PRODUCT_DIR/AndroidProducts.mk"
