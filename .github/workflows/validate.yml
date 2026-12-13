@@ -21,7 +21,7 @@ jobs:
           python3 -m json.tool device/template/device-entry.json.example > /dev/null
           python3 scripts/validate-device-registry.py
           python3 scripts/validate-overlays.py
-          python3 -m py_compile scripts/generate-bootanimation.py
+          python3 -m py_compile scripts/generate-bootanimation.py scripts/generate-wallpaper.py
 
       - name: Validate shell scripts and product integration
         run: |
@@ -58,6 +58,7 @@ jobs:
           test -s device/klay/emulator/overlay/packages/apps/Settings/res/values/colors.xml
           test -s scripts/check-build-host.sh
           test -s scripts/generate-bootanimation.py
+          test -s scripts/generate-wallpaper.py
           test -s scripts/integrate-aosp.sh
           test -s scripts/test-aosp-integration.sh
           test -s scripts/validate-overlays.py
