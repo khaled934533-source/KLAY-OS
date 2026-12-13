@@ -24,7 +24,7 @@
 - [ ] Profile idle RAM, app launch time, battery use, and thermal behavior; optimize based on measurements.
 
 ## Phase 2 — Device integration from the start
-- [ ] Create a repeatable device-onboarding template.
+- [x] Create a repeatable device-onboarding template with product, board, and registry examples.
 - [ ] Add a separate product configuration for each exact supported model/variant.
 - [ ] Integrate the matching device tree, kernel source/configuration, vendor blobs, and hardware interfaces.
 - [ ] Track bootloader unlockability, partition scheme, firmware prerequisites, and recovery path per device.
