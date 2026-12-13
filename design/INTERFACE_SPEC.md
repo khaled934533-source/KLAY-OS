@@ -30,7 +30,7 @@ This document is the implementation contract for the first KLAY OS interface pas
 
 - Use a calm, near-black shade with distinct elevated tile surfaces.
 - Keep active and inactive tile states distinguishable by both contrast and labels, not color alone.
-- Prioritize Wi-Fi, mobile data, Bluetooth, Do Not Disturb, flashlight, battery saver, and screen recording when available on the device.
+- Initial AOSP defaults: Internet, Bluetooth, Flashlight, Do Not Disturb, Airplane mode, Battery, Rotation, Screen recording, Location, and Hotspot. Mobile data remains accessible through the Internet tile and carrier support.\n- Preserve long-press behavior to open the relevant Settings page.
 - Preserve long-press behavior to open the relevant Settings page.
 - Keep brightness and media controls reachable without hiding notifications.
 - Preserve Android notification ranking, grouping, inline replies, clear/dismiss behavior, and privacy controls.
