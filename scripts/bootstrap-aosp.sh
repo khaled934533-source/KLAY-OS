@@ -29,18 +29,26 @@ if ! command -v repo >/dev/null 2>&1; then
   export PATH="$WORKSPACE/bin:$PATH"
 fi
 
-if [[ ! -d "$WORKSPACE/.repo" ]]; then
-  mkdir -p "$WORKSPACE"
-  cd "$WORKSPACE"
-  repo init -u https://android.googlesource.com/platform/manifest -b "$AOSP_TAG"
+mkdir -p "$WORKSPACE"
+cd "$WORKSPACE"
+MARKER="$WORKSPACE/.klay-aosp-tag"
+if [[ -d "$WORKSPACE/.repo" ]]; then
+  if [[ -f "$MARKER" && "$(cat "$MARKER")" != "$AOSP_TAG" ]]; then
+    echo "AOSP workspace is pinned to $(cat "$MARKER"), but KLAY requests $AOSP_TAG." >&2
+    echo "Use a separate KLAY_AOSP_DIR for another baseline; do not silently mix source revisions." >&2
+    exit 1
+  fi
+  if [[ ! -f "$MARKER" ]]; then
+    echo "Existing AOSP workspace has no KLAY baseline marker; reinitializing manifest to $AOSP_TAG."
+    repo init -u https://android.googlesource.com/platform/manifest -b "$AOSP_TAG"
+  else
+    echo "AOSP workspace already initialized at $WORKSPACE for $AOSP_TAG"
+  fi
 else
-  echo "AOSP workspace already initialized at $WORKSPACE"
+  repo init -u https://android.googlesource.com/platform/manifest -b "$AOSP_TAG"
 fi
 
-cd "$WORKSPACE"
+printf '%s\\n' "$AOSP_TAG" > "$MARKER"
 repo sync -c -j"$JOBS" --force-sync
-printf '
-AOSP source synced. Workspace: %s
-' "$WORKSPACE"
-printf 'Next: run scripts/build-aosp.sh after installing the host packages required by the selected AOSP release.
-'
+printf '\nAOSP source synced. Workspace: %s\n' "$WORKSPACE"
+printf 'Next: run scripts/build-aosp.sh after installing the host packages required by the selected AOSP release.\n'
