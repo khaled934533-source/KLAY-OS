@@ -1,0 +1,14 @@
+# Example only. Every value below must be researched for the exact device.
+# Do not copy values from another phone or use this file as a flashable target.
+
+TARGET_ARCH := REPLACE_ARCH
+TARGET_ARCH_VARIANT := REPLACE_ARCH_VARIANT
+TARGET_CPU_VARIANT := REPLACE_CPU_VARIANT
+
+# Partition sizes, boot header versions, kernel image format, filesystem
+# configuration, AVB settings, and dynamic partition metadata are device-
+# specific. Define them only from verified device documentation/source.
+# BOARD_BOOT_HEADER_VERSION := ...
+# BOARD_KERNEL_IMAGE_NAME := ...
+# BOARD_SUPER_PARTITION_SIZE := ...
+# BOARD_AVB_ENABLE := true
