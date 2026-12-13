@@ -7,12 +7,13 @@
 - [x] Add a structured exact-model device registry with CI validation.
 - [x] Define the initial AOSP Android 15 source baseline.
 - [x] Register a KLAY-branded x86_64 emulator product.
+- [x] Add the first native framework overlay and integration smoke test.
 - [ ] Design a common device manifest and per-device configuration format.
 - [ ] Identify candidate device families across multiple manufacturers; verify exact variants individually.
 
 ## Phase 1 — Common platform and interface
 - [x] Add a script that integrates the KLAY product definition into a synced AOSP source tree.
-- [x] Add an automated smoke test for product integration.
+- [x] Add an automated smoke test for product and framework-overlay integration.
 - [ ] Establish and validate the reproducible AOSP source/build workflow with a clean full-source build.
 - [ ] Produce high-fidelity lock-screen, app-library, quick-settings, notification, and settings designs.
 - [ ] Customize the native AOSP Launcher3 experience as part of the system image.
