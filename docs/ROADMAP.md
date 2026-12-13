@@ -20,7 +20,7 @@
 - [x] Add the first verified monochrome Launcher3 resource overlay to the native system product.
 - [x] Add the first verified monochrome Settings resource overlay to the native system product.
 - [ ] Customize Launcher3 layout, icon treatment, search, app library, and interaction behavior.
-- [x] Add first-pass native SystemUI monochrome resource overlays to the AOSP product, including notification shade, keyguard affordances, navigation, recents, and volume surfaces.\n- [x] Generate and package a KLAY monochrome boot animation into the native system image.
+- [x] Add first-pass native SystemUI monochrome resource overlays to the AOSP product, including notification shade, keyguard affordances, navigation, recents, and volume surfaces.\n- [x] Generate and package a KLAY monochrome boot animation into the native system image.\n- [x] Generate and integrate the default monochrome KLAY wallpaper through the native framework resource overlay.
 - [x] Set native Quick Settings default stock tiles and a compact phone-first grid through SystemUI resource configuration.\n- [ ] Redesign quick-settings visuals, notification shade structure, and lock-screen behavior in native SystemUI.
 - [ ] Profile idle RAM, app launch time, battery use, and thermal behavior; optimize based on measurements.
 
