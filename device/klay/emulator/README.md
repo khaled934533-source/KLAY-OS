@@ -12,7 +12,9 @@ setting changeable by the user. The overlay is registered in the product
 makefile with `PRODUCT_PACKAGE_OVERLAYS` and is copied into the AOSP tree by
 `scripts/integrate-aosp.sh`.
 
-## Launcher and Settings overlays
+## SystemUI and Quick Settings overlays
+
+The SystemUI color overlay establishes the first monochrome pass for the status bar, notification shade, navigation bar, keyguard affordances, recents, and volume surfaces. A separate native SystemUI config overlay sets the initial Quick Settings tile order to Internet, Bluetooth, Flashlight, Do Not Disturb, Airplane mode, Battery, Rotation, Screen recording, Location, and Hotspot, using upstream AOSP stock tile identifiers. This changes the default tile list; it does not yet redesign the Quick Settings layout or tile visuals.\n\n## Launcher and Settings overlays
 
 The Launcher3 overlay applies the initial monochrome palette to folders, popup surfaces, and workspace indicators. The Settings overlay applies neutral dashboard category colors and selected search/setup surfaces. These are native resource overrides, not a finished redesign of either app.
 
