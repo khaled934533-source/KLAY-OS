@@ -48,7 +48,7 @@ else
   repo init -u https://android.googlesource.com/platform/manifest -b "$AOSP_TAG"
 fi
 
-printf '%s\\n' "$AOSP_TAG" > "$MARKER"
+printf '%s\n' "$AOSP_TAG" > "$MARKER"
 repo sync -c -j"$JOBS" --force-sync
 printf '\nAOSP source synced. Workspace: %s\n' "$WORKSPACE"
 printf 'Next: run scripts/build-aosp.sh after installing the host packages required by the selected AOSP release.\n'
