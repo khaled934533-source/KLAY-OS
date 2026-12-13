@@ -76,8 +76,6 @@ assert "screenrecord" in tiles and "location" in tiles and "hotspot" in tiles, t
 PY
 
 echo "KLAY native framework, SystemUI, Quick Settings, Launcher3, and Settings overlay integration tests passed."
-)" -eq 24
-test "$(unzip -p "$BOOTANIMATION" desc.txt | head -n 1)" = "480 960 24"
 
 PRODUCT_DIR="$TMP_DIR/device/klay/emulator"
 test -s "$PRODUCT_DIR/AndroidProducts.mk"
