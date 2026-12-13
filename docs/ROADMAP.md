@@ -23,6 +23,7 @@
 - [x] Extend the Settings palette to shortcut surfaces, switch bars, and notification controls.
 - [ ] Customize Launcher3 layout, icon treatment, search, app library, and interaction behavior.
 - [x] Add first-pass native SystemUI monochrome resource overlays to the AOSP product, including notification shade, keyguard affordances, navigation, recents, and volume surfaces.
+- [x] Add monochrome Keyguard bubble-clock accents and system power/user-switcher surfaces.
 - [x] Generate and package a KLAY monochrome boot animation into the native system image.
 - [x] Generate and integrate the default monochrome KLAY wallpaper through the native framework resource overlay.
 - [x] Set native Quick Settings default stock tiles and a compact phone-first grid through SystemUI resource configuration.
