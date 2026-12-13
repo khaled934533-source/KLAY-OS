@@ -20,6 +20,7 @@ jobs:
           python3 -m json.tool device/registry.json > /dev/null
           python3 -m json.tool device/template/device-entry.json.example > /dev/null
           python3 scripts/validate-device-registry.py
+          python3 scripts/validate-device-registry.py device/template/device-entry.json.example
           python3 scripts/validate-overlays.py
           python3 -m py_compile scripts/generate-bootanimation.py scripts/generate-wallpaper.py
 
