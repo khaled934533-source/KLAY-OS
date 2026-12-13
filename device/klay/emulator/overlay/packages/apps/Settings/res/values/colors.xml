@@ -24,4 +24,13 @@
     <color name="message_bubble_incoming">#292929</color>
     <color name="message_bubble_outgoing">#E5E5E5</color>
     <color name="message_text_outgoing">#FF111111</color>
+    <!-- Additional native Settings surfaces and controls. -->
+    <color name="shortcut_background">#FF242424</color>
+    <color name="gestures_setting_background_color">#FF080808</color>
+    <color name="switchbar_background_color">#FF242424</color>
+    <color name="switchbar_switch_track_tint">#66FFFFFF</color>
+    <color name="switchbar_switch_thumb_tint">#FFFFFFFF</color>
+    <color name="notification_importance_button_unselected">#FF383838</color>
+    <color name="back_gesture_indicator">#FFFFFFFF</color>
+    <color name="fallback_tintColor">#B3FFFFFF</color>
 </resources>
