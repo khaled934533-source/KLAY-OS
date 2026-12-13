@@ -56,7 +56,7 @@ def validate_device(device: object, index: int) -> tuple[str, str, str]:
         device["bootloader"], f"{prefix}.bootloader",
         {"unlockStatus", "unlockMethod", "recoveryPath"},
     )
-    if bootloader["unlockStatus"] not in {
+    if not isinstance(bootloader["unlockStatus"], str) or bootloader["unlockStatus"] not in {
         "unknown", "locked", "unlockable", "unlocked", "not-applicable"
     }:
         fail(f"{prefix}.bootloader.unlockStatus is invalid")
@@ -79,11 +79,11 @@ def validate_device(device: object, index: int) -> tuple[str, str, str]:
     require_text(partitions["scheme"], f"{prefix}.partitionLayout.scheme")
     if not isinstance(partitions["dynamicPartitions"], bool):
         fail(f"{prefix}.partitionLayout.dynamicPartitions must be boolean")
-    if partitions["slotScheme"] not in {"unknown", "a-only", "a/b", "virtual-ab"}:
+    if not isinstance(partitions["slotScheme"], str) or partitions["slotScheme"] not in {"unknown", "a-only", "a/b", "virtual-ab"}:
         fail(f"{prefix}.partitionLayout.slotScheme is invalid")
 
     status = device["status"]
-    if status not in STATUSES:
+    if not isinstance(status, str) or status not in STATUSES:
         fail(f"{prefix}.status must be one of {sorted(STATUSES)}")
 
     validation = require_object(
