@@ -100,4 +100,17 @@ expect_rejection([sample_device(status="supported", passed=False)])
 run_registry([sample_device(status="supported", passed=True)])
 duplicate = sample_device()
 expect_rejection([duplicate, duplicate.copy()])
+
+malformed_enum = sample_device()
+malformed_enum["bootloader"]["unlockStatus"] = {}
+expect_rejection([malformed_enum])
+
+malformed_slot = sample_device()
+malformed_slot["partitionLayout"]["slotScheme"] = []
+expect_rejection([malformed_slot])
+
+malformed_status = sample_device()
+malformed_status["status"] = {}
+expect_rejection([malformed_status])
+
 print("Device registry policy tests passed.")
