@@ -18,6 +18,7 @@ jobs:
         run: |
           python3 -m json.tool design/tokens.json > /dev/null
           python3 -m json.tool device/registry.json > /dev/null
+          python3 -m json.tool device/template/device-entry.json.example > /dev/null
           python3 scripts/validate-device-registry.py
           python3 -c "import xml.etree.ElementTree as ET; ET.parse('device/klay/emulator/overlay/frameworks/base/core/res/res/values/config.xml'); ET.parse('device/klay/emulator/overlay/packages/SystemUI/res/values/colors.xml'); ET.parse('device/klay/emulator/overlay/packages/apps/Launcher3/res/values/colors.xml'); ET.parse('device/klay/emulator/overlay/packages/apps/Settings/res/values/colors.xml')"
 
@@ -40,6 +41,11 @@ jobs:
           test -s docs/PLATFORM_ARCHITECTURE.md
           test -s design/tokens.json
           test -s device/registry.json
+          test -s device/template/README.md
+          test -s device/template/AndroidProducts.mk.example
+          test -s device/template/device.mk.example
+          test -s device/template/BoardConfig.mk.example
+          test -s device/template/device-entry.json.example
           test -s device/klay/emulator/AndroidProducts.mk
           test -s device/klay/emulator/klay_x86_64.mk
           test -s device/klay/emulator/overlay/frameworks/base/core/res/res/values/config.xml
