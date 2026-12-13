@@ -20,6 +20,7 @@
 - [x] Add the first verified monochrome Launcher3 resource overlay to the native system product.
 - [x] Extend Launcher3's dark workspace, widget picker, and Material surface tokens with a monochrome palette.
 - [x] Add the first verified monochrome Settings resource overlay to the native system product.
+- [x] Extend the Settings palette to shortcut surfaces, switch bars, and notification controls.
 - [ ] Customize Launcher3 layout, icon treatment, search, app library, and interaction behavior.
 - [x] Add first-pass native SystemUI monochrome resource overlays to the AOSP product, including notification shade, keyguard affordances, navigation, recents, and volume surfaces.
 - [x] Generate and package a KLAY monochrome boot animation into the native system image.
