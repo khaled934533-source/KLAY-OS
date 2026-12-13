@@ -14,7 +14,7 @@ makefile with `PRODUCT_PACKAGE_OVERLAYS` and is copied into the AOSP tree by
 
 ## SystemUI and Quick Settings overlays
 
-The SystemUI color overlay establishes the first monochrome pass for the status bar, notification shade, navigation bar, keyguard affordances, recents, and volume surfaces. A separate native SystemUI config overlay sets the initial Quick Settings tile order to Internet, Bluetooth, Flashlight, Do Not Disturb, Airplane mode, Battery, Rotation, Screen recording, Location, and Hotspot, using upstream AOSP stock tile identifiers. This changes the default tile list; it does not yet redesign the Quick Settings layout or tile visuals.
+The SystemUI color overlay establishes the first monochrome pass for the status bar, notification shade, navigation bar, keyguard affordances, recents, and volume surfaces. A separate native SystemUI config overlay sets the initial Quick Settings tile order to Internet, Bluetooth, Flashlight, Do Not Disturb, Airplane mode, Battery, Rotation, Screen recording, Location, and Hotspot, using upstream AOSP stock tile identifiers. The same config defines a phone-first grid: four collapsed tiles, two columns, and up to four expanded rows. This is a native layout configuration, not a full visual redesign of tile shapes or shade animations.
 
 ## Launcher and Settings overlays
 
