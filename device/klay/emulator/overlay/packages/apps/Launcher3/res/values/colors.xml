@@ -25,9 +25,6 @@
     <color name="notification_dot_color_dark">#FFFFFFFF</color>
     <color name="workspace_text_color_dark">#FFFFFFFF</color>
     <color name="workspace_surface_color">#242424</color>
-    <color name="drop_target_hover_text_color_dark">#FFFFFFFF</color>
-    <color name="drop_target_hover_button_color_dark">#383838</color>
-    <color name="preload_icon_accent_color_dark">#FFFFFFFF</color>
     <color name="widget_picker_primary_surface_color_dark">#171717</color>
     <color name="widget_picker_secondary_surface_color_dark">#242424</color>
     <color name="widget_picker_title_color_dark">#FFFFFFFF</color>
