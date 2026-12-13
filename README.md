@@ -18,7 +18,7 @@
 
 KLAY OS targets broad Android-device coverage from the start. It uses a shared platform foundation with separate device configurations, kernels, and vendor components where required. One identical flashable image for every phone is not technically realistic: hardware, bootloader policies, partition layouts, and vendor drivers differ. Support will be declared per exact model and variant after validation.
 
-The device registry at `device/registry.json` records exact targets and their validation status. CI rejects entries marked `supported` unless boot and core-hardware test evidence is present.
+The version 2 device registry at `device/registry.json` records exact targets, firmware, bootloader/recovery, kernel and device-tree sources, vendor licensing, partition layout, and validation evidence. CI rejects entries marked `supported` unless boot, core-hardware, and all required hardware tests pass. The same validator checks the onboarding manifest template.
 
 ## Native operating-system development
 
