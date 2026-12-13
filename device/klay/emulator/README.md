@@ -2,7 +2,7 @@
 
 This directory registers the first KLAY-branded AOSP product, `klay_x86_64`.
 It inherits the upstream `aosp_x86_64` product and applies KLAY product
-identity plus native framework, SystemUI, and Launcher3 resource overlays.
+identity plus native framework, SystemUI, Launcher3, and Settings resource overlays.
 
 ## Native framework overlay
 
@@ -11,6 +11,10 @@ It sets Android's default UI mode to dark while leaving the system day/night
 setting changeable by the user. The overlay is registered in the product
 makefile with `PRODUCT_PACKAGE_OVERLAYS` and is copied into the AOSP tree by
 `scripts/integrate-aosp.sh`.
+
+## Launcher and Settings overlays
+
+The Launcher3 overlay applies the initial monochrome palette to folders, popup surfaces, and workspace indicators. The Settings overlay applies neutral dashboard category colors and selected search/setup surfaces. These are native resource overrides, not a finished redesign of either app.
 
 ## Build and run
 
