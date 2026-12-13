@@ -122,7 +122,15 @@ def main() -> None:
     except (OSError, json.JSONDecodeError) as exc:
         fail(str(exc))
 
-    if not isinstance(data, dict) or data.get("schemaVersion") != 2:
+    if not isinstance(data, dict):
+        fail("manifest root must be an object")
+
+    if "schemaVersion" not in data:
+        validate_device(data, 0)
+        print("Standalone exact-device manifest structure valid.")
+        return
+
+    if data.get("schemaVersion") != 2:
         fail("schemaVersion must be 2")
     devices = data.get("devices")
     if not isinstance(devices, list):
