@@ -25,7 +25,7 @@ the repository checks and a clean source/build validation.
 
 ## Current native integration
 
-The emulator product includes native framework and SystemUI resource overlays.
+The emulator product includes native framework, SystemUI, and Launcher3 resource overlays.
 The framework overlay at
 `device/klay/emulator/overlay/frameworks/base/core/res/res/values/config.xml`
 selects Android's native dark UI mode as the initial default while leaving
