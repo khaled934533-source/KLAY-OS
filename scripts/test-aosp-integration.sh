@@ -57,6 +57,12 @@ assert launcher_colors.get("folder_background_dark") == "#171717", launcher_colo
 assert launcher_colors.get("folder_text_color_dark") == "#FFFFFFFF", launcher_colors
 assert launcher_colors.get("popup_color_primary_dark") == "#151515", launcher_colors
 assert launcher_colors.get("pagination_indicator_dot_color_dark") == "#FFFFFFFF", launcher_colors
+assert launcher_colors.get("workspace_text_color_dark") == "#FFFFFFFF", launcher_colors
+assert launcher_colors.get("workspace_accent_color_dark") == "#FFFFFFFF", launcher_colors
+assert launcher_colors.get("widget_picker_primary_surface_color_dark") == "#171717", launcher_colors
+assert launcher_colors.get("widget_picker_title_color_dark") == "#FFFFFFFF", launcher_colors
+assert launcher_colors.get("material_color_surface_dim") == "#050505", launcher_colors
+assert launcher_colors.get("material_color_primary") == "#FFFFFFFF", launcher_colors
 
 settings = ET.parse(sys.argv[4]).getroot()
 settings_colors = {node.attrib.get("name"): (node.text or "").strip() for node in settings}
