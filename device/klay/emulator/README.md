@@ -12,17 +12,25 @@ setting changeable by the user. The overlay is registered in the product
 makefile with `PRODUCT_PACKAGE_OVERLAYS` and is copied into the AOSP tree by
 `scripts/integrate-aosp.sh`.
 
-## Build
+## Build and run
 
 From the repository root:
 
 ```bash
 bash scripts/bootstrap-aosp.sh
 bash scripts/build-aosp.sh
+bash scripts/run-emulator.sh
 ```
 
 The default lunch target is `klay_x86_64-userdebug`. Override it with
 `KLAY_BUILD_TARGET` only when intentionally building another registered target.
+The run script expects the generated `out/target/product/generic_x86_64/system.img`
+and an Android Emulator executable available in `PATH`. Extra emulator
+arguments can be appended to the run command.
+
+A successful repository validation is not proof that the full AOSP image
+builds or boots. The image is considered bootable only after a real emulator
+boot has been observed and recorded.
 
 ## Scope
 
