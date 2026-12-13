@@ -70,6 +70,11 @@ assert settings_colors.get("icon_accent") == "#FFFFFFFF", settings_colors
 assert settings_colors.get("homepage_network_background") == "#252525", settings_colors
 assert settings_colors.get("search_bar_background") == "#1C1C1C", settings_colors
 assert settings_colors.get("message_bubble_outgoing") == "#E5E5E5", settings_colors
+assert settings_colors.get("shortcut_background") == "#FF242424", settings_colors
+assert settings_colors.get("switchbar_background_color") == "#FF242424", settings_colors
+assert settings_colors.get("switchbar_switch_thumb_tint") == "#FFFFFFFF", settings_colors
+assert settings_colors.get("notification_importance_button_unselected") == "#FF383838", settings_colors
+assert settings_colors.get("back_gesture_indicator") == "#FFFFFFFF", settings_colors
 
 qs = ET.parse(sys.argv[5]).getroot()
 qs_resources = {node.attrib.get("name"): (node.text or "").strip() for node in qs}
