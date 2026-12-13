@@ -35,6 +35,11 @@ assert systemui_colors.get("system_bar_background_opaque") == "#FF050505", syste
 assert systemui_colors.get("status_bar_clock_color") == "#FFFFFFFF", systemui_colors
 assert systemui_colors.get("qs_text") == "#FFFFFFFF", systemui_colors
 assert systemui_colors.get("qs_subhead") == "#99FFFFFF", systemui_colors
+assert systemui_colors.get("keyguard_affordance") == "#FFFFFFFF", systemui_colors
+assert systemui_colors.get("notification_shade_background_color") == "#FF080808", systemui_colors
+assert systemui_colors.get("notification_material_background_dark_color") == "#FF242424", systemui_colors
+assert systemui_colors.get("navigation_bar_icon_color") == "#E5FFFFFF", systemui_colors
+assert systemui_colors.get("recents_task_view_default_background_color") == "#FF202020", systemui_colors
 
 launcher = ET.parse(sys.argv[3]).getroot()
 launcher_colors = {node.attrib.get("name"): (node.text or "").strip() for node in launcher}
