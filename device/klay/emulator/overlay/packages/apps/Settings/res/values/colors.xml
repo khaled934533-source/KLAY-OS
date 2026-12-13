@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- KLAY monochrome Settings palette; names verified against AOSP Android 15 Settings. -->
+    <color name="icon_accent">#FFFFFFFF</color>
+    <color name="homepage_network_background">#252525</color>
+    <color name="homepage_connected_device_background">#303030</color>
+    <color name="homepage_app_and_notification_background">#3A3A3A</color>
+    <color name="homepage_battery_background">#252525</color>
+    <color name="homepage_display_background">#303030</color>
+    <color name="homepage_sound_background">#3A3A3A</color>
+    <color name="homepage_storage_background">#252525</color>
+    <color name="homepage_security_background">#303030</color>
+    <color name="homepage_accounts_background">#3A3A3A</color>
+    <color name="homepage_accessibility_background">#252525</color>
+    <color name="homepage_system_background">#303030</color>
+    <color name="homepage_support_background">#3A3A3A</color>
+    <color name="homepage_generic_icon_background">#252525</color>
+    <color name="homepage_location_background">#303030</color>
+    <color name="homepage_about_background">#3A3A3A</color>
+    <color name="search_bar_background">#1C1C1C</color>
+    <color name="setup_wizard_wifi_color_dark">#B3FFFFFF</color>
+    <color name="message_text_incoming">#FFFFFFFF</color>
+    <color name="timestamp_text_incoming">#99FFFFFF</color>
+    <color name="message_bubble_incoming">#292929</color>
+    <color name="message_bubble_outgoing">#E5E5E5</color>
+    <color name="message_text_outgoing">#FF111111</color>
+</resources>
