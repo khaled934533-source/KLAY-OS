@@ -40,4 +40,6 @@
     <color name="notification_guts_priority_button_bg_stroke_color">#FF666666</color>
     <color name="notification_section_clear_all_btn_color">#FFFFFFFF</color>
     <color name="nav_key_button_shadow_color">#33000000</color>
+    <color name="bubbleHourHandColor">#FFFFFFFF</color>
+    <color name="bubbleMinuteHandColor">#FFBDBDBD</color>
 </resources>
