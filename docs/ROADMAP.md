@@ -16,7 +16,7 @@
 - [x] Add an automated smoke test for product and framework-overlay integration.
 - [ ] Establish and validate the reproducible AOSP source/build workflow with a clean full-source build.
 - [ ] Produce high-fidelity lock-screen, app-library, quick-settings, notification, and settings designs.
-- [ ] Customize the native AOSP Launcher3 experience as part of the system image.
+- [x] Add the first verified monochrome Launcher3 resource overlay to the native system product.\n- [ ] Customize Launcher3 layout, icon treatment, search, app library, and interaction behavior.
 - [ ] Implement KLAY System UI overlays and integrate KLAY components into an AOSP product.
 - [ ] Profile idle RAM, app launch time, battery use, and thermal behavior; optimize based on measurements.
 
