@@ -23,6 +23,19 @@ the repository checks and a clean source/build validation.
 5. **Validation profile** — boot, radio, connectivity, camera, audio, sensors,
    encryption, update, and compatibility test evidence.
 
+## Current native integration
+
+The emulator product includes a framework resource overlay at
+`device/klay/emulator/overlay/frameworks/base/core/res/res/values/config.xml`.
+It selects Android's native dark UI mode as the initial default while leaving
+day/night mode changes unlocked for the user. The product makefile registers
+this overlay through `PRODUCT_PACKAGE_OVERLAYS`, so the setting is part of the
+system product build rather than a separately installed app.
+
+This is an initial platform-level behavior change. It is not yet a complete
+KLAY visual redesign: SystemUI, lock screen, Launcher3, Settings, and branded
+system components remain future implementation work.
+
 ## Current target
 
 `device/klay/emulator` registers `klay_x86_64-userdebug`, an AOSP emulator
