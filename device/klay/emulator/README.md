@@ -20,6 +20,10 @@ The SystemUI color overlay establishes the first monochrome pass for the status 
 
 The Launcher3 overlay applies the initial monochrome palette to folders, popup surfaces, and workspace indicators. The Settings overlay applies neutral dashboard category colors and selected search/setup surfaces. These are native resource overrides, not a finished redesign of either app.
 
+## Native boot animation
+
+`scripts/generate-bootanimation.py` creates a 24-frame, monochrome KLAY animation using only the Python standard library. `scripts/integrate-aosp.sh` generates the archive inside the AOSP product tree, and the product makefile installs it at `system/media/bootanimation.zip`. The integration smoke test verifies the archive, frame count, and animation descriptor.
+
 ## Build and run
 
 From the repository root:
