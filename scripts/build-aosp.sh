@@ -4,6 +4,8 @@ set -Eeuo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 WORKSPACE="${KLAY_AOSP_DIR:-$ROOT_DIR/.aosp}"
 TARGET="${KLAY_BUILD_TARGET:-klay_x86_64-userdebug}"
+EXPECTED_TAG="${KLAY_AOSP_TAG:-android-15.0.0_r1}"
+BASELINE_MARKER="$WORKSPACE/.klay-aosp-tag"
 CPU_COUNT="$(nproc)"
 
 # Limit parallel compilation according to available memory to reduce OOM failures.
@@ -19,6 +21,15 @@ bash "$ROOT_DIR/scripts/check-build-host.sh"
 
 if [[ ! -f "$WORKSPACE/build/envsetup.sh" ]]; then
   echo "AOSP source not found. Run scripts/bootstrap-aosp.sh first." >&2
+  exit 1
+fi
+
+if [[ ! -f "$BASELINE_MARKER" ]]; then
+  echo "AOSP baseline marker is missing. Run scripts/bootstrap-aosp.sh first." >&2
+  exit 1
+fi
+if [[ "$(cat "$BASELINE_MARKER")" != "$EXPECTED_TAG" ]]; then
+  echo "AOSP workspace baseline does not match requested tag $EXPECTED_TAG." >&2
   exit 1
 fi
 
