@@ -20,6 +20,12 @@ This directory is a starting point for a **new exact phone variant**. It is docu
 
 All values written as `REPLACE_...` are deliberate placeholders. Never guess them.
 
+## Device manifest fields
+
+`device-entry.json.example` follows the version 2 manifest contract. It records the exact Android/firmware baseline, bootloader unlock status and recovery path, kernel and device-tree source revisions, vendor-blob provenance/licensing, partition scheme, dynamic-partition and slot layout, and explicit validation evidence. Keep unknown facts marked as `RESEARCH_REQUIRED` or `unknown`; never replace them with guesses.
+
+A device may be marked `supported` only after the boot test, core-hardware test, and every required hardware test in the manifest are recorded as passing. A successful build alone does not satisfy this gate.
+
 ## Required validation evidence
 
 Record boot results and separate tests for display/touch, telephony, Wi-Fi, Bluetooth, camera, audio, sensors, biometrics, charging, encryption, and update behavior. A successful compile is not a successful device bring-up.
