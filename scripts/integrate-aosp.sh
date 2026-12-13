@@ -18,6 +18,8 @@ fi
 
 mkdir -p "$DEST_PRODUCT"
 cp -a "$SOURCE_PRODUCT/." "$DEST_PRODUCT/"
+mkdir -p "$DEST_PRODUCT/bootanimation"
+python3 "$ROOT_DIR/scripts/generate-bootanimation.py" --output "$DEST_PRODUCT/bootanimation/bootanimation.zip"
 
 echo "Integrated KLAY product into AOSP source:"
 echo "  $DEST_PRODUCT"
