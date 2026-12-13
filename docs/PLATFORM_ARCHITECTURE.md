@@ -35,7 +35,9 @@ neutral system-bar, clock, notification-shade, keyguard affordance, navigation, 
 The Launcher3 overlay applies a first-pass monochrome palette to folders, popups, and workspace indicators. The Settings overlay neutralizes dashboard category colors and selected search and setup surfaces. These are resource-level styling passes, not a finished redesign.
 The product makefile registers these resources through
 `PRODUCT_PACKAGE_OVERLAYS`, so they are part of the system product build rather
-than a separately installed app.
+than a separately installed app. Product integration also generates the KLAY
+monochrome default wallpaper into the framework's `default_wallpaper` resource
+and packages a generated 24-frame boot animation at `system/media/bootanimation.zip`.
 
 This is the first pass of native system styling, not a complete KLAY visual
 redesign. Custom quick-settings layouts, lock-screen design, deeper Launcher3
