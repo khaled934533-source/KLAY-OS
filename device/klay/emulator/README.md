@@ -2,7 +2,7 @@
 
 This directory registers the first KLAY-branded AOSP product, `klay_x86_64`.
 It inherits the upstream `aosp_x86_64` product and applies KLAY product
-identity plus the first native framework resource overlay.
+identity plus native framework, SystemUI, and Launcher3 resource overlays.
 
 ## Native framework overlay
 
