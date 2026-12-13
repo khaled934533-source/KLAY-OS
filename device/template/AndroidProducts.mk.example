@@ -1,0 +1,6 @@
+# Example only. Replace every placeholder and review against the target AOSP release.
+PRODUCT_MAKEFILES := \
+    $(LOCAL_DIR)/REPLACE_CODENAME.mk
+
+COMMON_LUNCH_CHOICES := \
+    REPLACE_PRODUCT_NAME-userdebug
