@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <!-- Monochrome accents for the native Keyguard bubble clock. -->
-    <color name="bubbleHourHandColor">#FFFFFFFF</color>
-    <color name="bubbleMinuteHandColor">#FFBDBDBD</color>
-</resources>
