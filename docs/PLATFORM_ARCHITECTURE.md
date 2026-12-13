@@ -42,7 +42,11 @@ redesign. Custom quick-settings layouts, lock-screen design, deeper Launcher3
 behavior, Settings layout refinement, and branded system components remain
 future implementation work.
 
-## Build host requirements\n\nThe full AOSP build path runs `scripts/check-build-host.sh` before source synchronization and compilation. It reports available CPU threads, RAM, and free workspace storage. The default recommendations are 64 GiB RAM and 400 GiB free disk; these are warnings unless `KLAY_STRICT_BUILD_HOST=1` is set. Thresholds can be adjusted with `KLAY_MIN_RAM_GB` and `KLAY_MIN_DISK_GB`. Passing this preflight does not guarantee that a build will finish; the exact AOSP revision may require additional host packages and resources.\n\n## Current target
+## Build host requirements
+
+The full AOSP build path runs `scripts/check-build-host.sh` before source synchronization and compilation. It reports available CPU threads, RAM, and free workspace storage. The default recommendations are 64 GiB RAM and 400 GiB free disk; these are warnings unless `KLAY_STRICT_BUILD_HOST=1` is set. Thresholds can be adjusted with `KLAY_MIN_RAM_GB` and `KLAY_MIN_DISK_GB`. Passing this preflight does not guarantee that a build will finish; the exact AOSP revision may require additional host packages and resources.
+
+## Current target
 
 `device/klay/emulator` registers `klay_x86_64-userdebug`, an AOSP emulator
 product used to validate the shared source and KLAY product identity. It is not
