@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- KLAY OS starts with the dark system appearance; users can still switch modes. -->
+    <integer name="config_defaultNightMode">2</integer>
+    <bool name="config_lockDayNightMode">false</bool>
+</resources>
