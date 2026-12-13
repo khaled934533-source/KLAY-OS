@@ -60,6 +60,10 @@ qs = ET.parse(sys.argv[5]).getroot()
 qs_resources = {node.attrib.get("name"): (node.text or "").strip() for node in qs}
 assert qs_resources.get("quick_settings_tiles") == "default", qs_resources
 assert qs_resources.get("quick_settings_min_num_tiles") == "6", qs_resources
+assert qs_resources.get("quick_qs_panel_max_tiles") == "4", qs_resources
+assert qs_resources.get("quick_qs_panel_max_rows") == "2", qs_resources
+assert qs_resources.get("quick_settings_num_columns") == "2", qs_resources
+assert qs_resources.get("quick_settings_max_rows") == "4", qs_resources
 tiles = qs_resources.get("quick_settings_tiles_default", "").replace("\\n", "").replace(" ", "")
 assert tiles.startswith("internet,bt,flashlight,dnd"), tiles
 assert "screenrecord" in tiles and "location" in tiles and "hotspot" in tiles, tiles
