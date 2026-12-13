@@ -6,7 +6,9 @@ WORKSPACE="${KLAY_AOSP_DIR:-$ROOT_DIR/.aosp}"
 TARGET="${KLAY_BUILD_TARGET:-klay_x86_64-userdebug}"
 JOBS="${JOBS:-$(nproc)}"
 
-bash "$ROOT_DIR/scripts/check-build-host.sh"\n\nif [[ ! -f "$WORKSPACE/build/envsetup.sh" ]]; then
+bash "$ROOT_DIR/scripts/check-build-host.sh"
+
+if [[ ! -f "$WORKSPACE/build/envsetup.sh" ]]; then
   echo "AOSP source not found. Run scripts/bootstrap-aosp.sh first." >&2
   exit 1
 fi
