@@ -38,8 +38,9 @@ The product makefile registers these resources through
 than a separately installed app.
 
 This is the first pass of native system styling, not a complete KLAY visual
-redesign. Custom quick-settings layouts, lock-screen design, Launcher3, Settings,
-and branded system components remain future implementation work.
+redesign. Custom quick-settings layouts, lock-screen design, deeper Launcher3
+behavior, Settings layout refinement, and branded system components remain
+future implementation work.
 
 ## Current target
 
