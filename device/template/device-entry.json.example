@@ -4,9 +4,44 @@
   "variant": "REPLACE_REGION_OR_CARRIER",
   "codename": "REPLACE_DEVICE_CODENAME",
   "soc": "REPLACE_EXACT_SOC",
-  "bootloader": "research-required",
-  "kernel": "source-and-license-review-required",
-  "deviceTree": "source-and-license-review-required",
-  "vendorBlobs": "source-and-license-review-required",
-  "status": "research"
+  "androidVersion": "RESEARCH_REQUIRED",
+  "firmware": "RESEARCH_REQUIRED",
+  "bootloader": {
+    "unlockStatus": "unknown",
+    "unlockMethod": "RESEARCH_REQUIRED",
+    "recoveryPath": "RESEARCH_REQUIRED"
+  },
+  "kernel": {
+    "source": "RESEARCH_REQUIRED",
+    "revision": "RESEARCH_REQUIRED",
+    "license": "RESEARCH_REQUIRED"
+  },
+  "deviceTree": {
+    "source": "RESEARCH_REQUIRED",
+    "revision": "RESEARCH_REQUIRED"
+  },
+  "vendorBlobs": {
+    "source": "RESEARCH_REQUIRED",
+    "version": "RESEARCH_REQUIRED",
+    "licenseStatus": "RESEARCH_REQUIRED"
+  },
+  "partitionLayout": {
+    "scheme": "RESEARCH_REQUIRED",
+    "dynamicPartitions": false,
+    "slotScheme": "unknown"
+  },
+  "status": "research",
+  "validation": {
+    "bootTested": false,
+    "coreHardwareTested": false,
+    "hardwareTests": {
+      "displayTouch": false,
+      "telephony": false,
+      "wifiBluetooth": false,
+      "cameraAudio": false,
+      "sensorsBiometrics": false,
+      "charging": false,
+      "encryptionUpdates": false
+    }
+  }
 }
