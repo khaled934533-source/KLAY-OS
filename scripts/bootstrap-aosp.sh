@@ -8,7 +8,9 @@ WORKSPACE="${KLAY_AOSP_DIR:-$ROOT_DIR/.aosp}"
 AOSP_TAG="${KLAY_AOSP_TAG:-android-15.0.0_r1}"
 JOBS="${JOBS:-$(nproc)}"
 
-bash "$ROOT_DIR/scripts/check-build-host.sh"\n\nif [[ "$(uname -s)" != "Linux" ]]; then
+bash "$ROOT_DIR/scripts/check-build-host.sh"
+
+if [[ "$(uname -s)" != "Linux" ]]; then
   echo "KLAY OS AOSP builds require a supported 64-bit Linux host." >&2
   exit 1
 fi
@@ -37,5 +39,8 @@ fi
 
 cd "$WORKSPACE"
 repo sync -c -j"$JOBS" --force-sync
-printf '\nAOSP source synced. Workspace: %s\n' "$WORKSPACE"
-printf 'Next: run scripts/build-aosp.sh after installing the host packages required by the selected AOSP release.\n'
+printf '
+AOSP source synced. Workspace: %s
+' "$WORKSPACE"
+printf 'Next: run scripts/build-aosp.sh after installing the host packages required by the selected AOSP release.
+'
