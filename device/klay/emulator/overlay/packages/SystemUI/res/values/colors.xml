@@ -6,4 +6,19 @@
     <color name="qs_text">#FFFFFFFF</color>
     <color name="qs_subhead">#99FFFFFF</color>
     <color name="status_bar_clock_color">#FFFFFFFF</color>
+    <color name="keyguard_affordance">#FFFFFFFF</color>
+    <color name="notification_legacy_background_color">#FF202020</color>
+    <color name="notification_material_background_dark_color">#FF242424</color>
+    <color name="notification_divider_color">#FF454545</color>
+    <color name="notification_shade_background_color">#FF080808</color>
+    <color name="navigation_bar_icon_color">#E5FFFFFF</color>
+    <color name="navigation_bar_home_handle_light_color">#EBFFFFFF</color>
+    <color name="navigation_bar_home_handle_dark_color">#99FFFFFF</color>
+    <color name="keyguard_user_switcher_background_gradient_color">#99000000</color>
+    <color name="recents_task_bar_default_background_color">#FF171717</color>
+    <color name="recents_task_view_default_background_color">#FF202020</color>
+    <color name="recents_task_bar_light_text_color">#FFFFFFFF</color>
+    <color name="recents_task_bar_light_icon_color">#FFFFFFFF</color>
+    <color name="recents_task_bar_highlight_color">#28FFFFFF</color>
+    <color name="volume_panel_divider">#29FFFFFF</color>
 </resources>
