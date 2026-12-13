@@ -18,4 +18,4 @@ Run the validator with:
 python3 scripts/validate-device-registry.py
 ```
 
-The initial registry is intentionally empty. This is more accurate than publishing a fabricated list of compatible phones.
+The initial registry is intentionally empty. This is more accurate than publishing a fabricated list of compatible phones. A starter set of explicitly non-buildable examples is available in `device/template/` for future exact-model bring-up.
