@@ -4,7 +4,16 @@ set -Eeuo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 WORKSPACE="${KLAY_AOSP_DIR:-$ROOT_DIR/.aosp}"
 TARGET="${KLAY_BUILD_TARGET:-klay_x86_64-userdebug}"
-JOBS="${JOBS:-$(nproc)}"
+CPU_COUNT="$(nproc)"
+
+# Limit parallel compilation according to available memory to reduce OOM failures.
+if [[ -z "${JOBS:-}" ]]; then
+  RAM_KB="$(awk '/MemTotal:/ {print $2}' /proc/meminfo)"
+  RAM_GB="$((RAM_KB / 1024 / 1024))"
+  JOBS="$((RAM_GB / 6))"
+  (( JOBS < 1 )) && JOBS=1
+  (( JOBS > CPU_COUNT )) && JOBS="$CPU_COUNT"
+fi
 
 bash "$ROOT_DIR/scripts/check-build-host.sh"
 
@@ -19,6 +28,7 @@ cd "$WORKSPACE"
 # shellcheck disable=SC1091
 source build/envsetup.sh
 lunch "$TARGET"
+echo "Building with $JOBS parallel jobs (CPU threads: $CPU_COUNT)."
 m -j"$JOBS"
 
 echo
