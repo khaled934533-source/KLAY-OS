@@ -31,7 +31,8 @@ systemui = ET.parse(sys.argv[2]).getroot()
 systemui_colors = {node.attrib.get("name"): (node.text or "").strip() for node in systemui}
 assert systemui_colors.get("system_bar_background_opaque") == "#FF050505", systemui_colors
 assert systemui_colors.get("status_bar_clock_color") == "#FFFFFFFF", systemui_colors
-assert systemui_colors.get("navigation_bar_icon_color") == "#E5FFFFFF", systemui_colors
+assert systemui_colors.get("qs_text") == "#FFFFFFFF", systemui_colors
+assert systemui_colors.get("qs_subhead") == "#99FFFFFF", systemui_colors
 PY
 
 echo "KLAY native framework overlay integration test passed."
