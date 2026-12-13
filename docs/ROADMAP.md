@@ -15,12 +15,12 @@
 - [x] Add a script that integrates the KLAY product definition into a synced AOSP source tree.
 - [x] Add an automated smoke test for product and framework-overlay integration.
 - [ ] Establish and validate the reproducible AOSP source/build workflow with a clean full-source build.
-- [ ] Produce high-fidelity lock-screen, app-library, quick-settings, notification, and settings designs.
+- [x] Define the native interface behavior and accessibility contract for lock screen, Quick Settings, notifications, Launcher3, and Settings.\n- [ ] Produce high-fidelity screen layouts and implement the corresponding native SystemUI/Launcher3 interactions.
 - [x] Add the first verified monochrome Launcher3 resource overlay to the native system product.
 - [x] Add the first verified monochrome Settings resource overlay to the native system product.
 - [ ] Customize Launcher3 layout, icon treatment, search, app library, and interaction behavior.
 - [x] Add first-pass native SystemUI monochrome resource overlays to the AOSP product, including notification shade, keyguard affordances, navigation, recents, and volume surfaces.
-- [ ] Redesign quick-settings layout, tiles, notification shade, and lock-screen behavior.
+- [ ] Redesign quick-settings layout, tiles, notification shade, and lock-screen behavior in native SystemUI.
 - [ ] Profile idle RAM, app launch time, battery use, and thermal behavior; optimize based on measurements.
 
 ## Phase 2 — Device integration from the start
