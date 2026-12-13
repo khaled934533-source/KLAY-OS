@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Neutral KLAY system chrome: deep black surfaces and crisp white indicators. -->
+    <!-- KLAY monochrome SystemUI palette; resource names follow AOSP SystemUI. -->
     <color name="system_bar_background_opaque">#FF050505</color>
     <color name="qs_tile_divider">#29FFFFFF</color>
+    <color name="qs_text">#FFFFFFFF</color>
+    <color name="qs_subhead">#99FFFFFF</color>
     <color name="status_bar_clock_color">#FFFFFFFF</color>
-    <color name="notification_legacy_background_color">#FF101010</color>
-    <color name="navigation_bar_icon_color">#E5FFFFFF</color>
 </resources>
