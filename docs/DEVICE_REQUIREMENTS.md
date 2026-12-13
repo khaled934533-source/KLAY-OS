@@ -32,6 +32,10 @@ Display, touch, modem, Wi-Fi, Bluetooth, camera, audio, fingerprint, sensors, an
 5. Test boot and core hardware before marking a device supported.
 6. Record known issues and publish only images explicitly matched to the device.
 
+## Reusable onboarding starter
+
+Use `device/template/` as a checklist and example skeleton when starting a new exact device target. The `.example` files contain explicit placeholders and are not buildable as-is. Do not promote a device beyond `research` until its exact identity, bootloader policy, source availability, and recovery path have been verified.
+
 ## Compatibility status
 
 Each exact model/variant must be labeled as one of:
