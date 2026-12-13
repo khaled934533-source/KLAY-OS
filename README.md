@@ -44,7 +44,7 @@ The `klay_x86_64-userdebug` product inherits the upstream AOSP x86_64 emulator c
 - `docs/DEVICE_REQUIREMENTS.md` — device support requirements.
 - `design/tokens.json` — initial monochrome design tokens.\n- `design/INTERFACE_SPEC.md` — native lock-screen, Quick Settings, Launcher3, Settings, privacy, and accessibility requirements.
 - `device/registry.json` — exact device targets and validation states.
-- `scripts/` — AOSP bootstrap, host-capacity preflight, product integration, build, emulator launch, native boot-animation generation, and automated project/overlay validation scripts.
+- `scripts/` — AOSP bootstrap, host-capacity preflight, product integration, build, emulator launch, native boot-animation and default-wallpaper generation, and automated project/overlay validation scripts.
 - `build/` — build environment and release notes.
 
 ## Important
