@@ -1,8 +1,16 @@
 # KLAY AOSP emulator product
 
 This directory registers the first KLAY-branded AOSP product, `klay_x86_64`.
-It inherits the upstream `aosp_x86_64` product and changes the product identity
-for development and integration testing.
+It inherits the upstream `aosp_x86_64` product and applies KLAY product
+identity plus the first native framework resource overlay.
+
+## Native framework overlay
+
+The product includes the overlay under `overlay/frameworks/base/core/res`.
+It sets Android's default UI mode to dark while leaving the system day/night
+setting changeable by the user. The overlay is registered in the product
+makefile with `PRODUCT_PACKAGE_OVERLAYS` and is copied into the AOSP tree by
+`scripts/integrate-aosp.sh`.
 
 ## Build
 
