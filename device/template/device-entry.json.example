@@ -1,0 +1,12 @@
+{
+  "manufacturer": "REPLACE_MANUFACTURER",
+  "model": "REPLACE_EXACT_MODEL",
+  "variant": "REPLACE_REGION_OR_CARRIER",
+  "codename": "REPLACE_DEVICE_CODENAME",
+  "soc": "REPLACE_EXACT_SOC",
+  "bootloader": "research-required",
+  "kernel": "source-and-license-review-required",
+  "deviceTree": "source-and-license-review-required",
+  "vendorBlobs": "source-and-license-review-required",
+  "status": "research"
+}
