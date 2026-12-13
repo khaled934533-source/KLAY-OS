@@ -8,7 +8,7 @@
 - [x] Define the initial AOSP Android 15 source baseline.
 - [x] Register a KLAY-branded x86_64 emulator product.
 - [x] Add the first native framework overlay and integration smoke test.
-- [ ] Design a common device manifest and per-device configuration format.
+- [x] Design and validate a versioned exact-device manifest covering firmware, bootloader/recovery, kernel/device-tree sources, vendor licensing, partition layout, and test evidence.
 - [ ] Identify candidate device families across multiple manufacturers; verify exact variants individually.
 
 ## Phase 1 — Common platform and interface
