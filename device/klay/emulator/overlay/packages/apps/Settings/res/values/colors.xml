@@ -32,5 +32,4 @@
     <color name="switchbar_switch_thumb_tint">#FFFFFFFF</color>
     <color name="notification_importance_button_unselected">#FF383838</color>
     <color name="back_gesture_indicator">#FFFFFFFF</color>
-    <color name="fallback_tintColor">#B3FFFFFF</color>
 </resources>
