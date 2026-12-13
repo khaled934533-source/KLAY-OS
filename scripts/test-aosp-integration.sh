@@ -26,14 +26,13 @@ test -s "$PRODUCT_DIR/klay_x86_64.mk"
 test -s "$PRODUCT_DIR/overlay/frameworks/base/core/res/res/values/config.xml"
 test -s "$PRODUCT_DIR/overlay/packages/SystemUI/res/values/colors.xml"
 test -s "$PRODUCT_DIR/overlay/packages/SystemUI/res/values/config.xml"
-test -s "$PRODUCT_DIR/overlay/packages/SystemUI/res-keyguard/values/colors.xml"
 test -s "$PRODUCT_DIR/overlay/packages/apps/Launcher3/res/values/colors.xml"
 test -s "$PRODUCT_DIR/overlay/packages/apps/Settings/res/values/colors.xml"
 grep -q 'klay_x86_64-userdebug' "$PRODUCT_DIR/AndroidProducts.mk"
 grep -q 'PRODUCT_BRAND := KLAY' "$PRODUCT_DIR/klay_x86_64.mk"
 grep -q 'PRODUCT_PACKAGE_OVERLAYS += device/klay/emulator/overlay' "$PRODUCT_DIR/klay_x86_64.mk"
 
-python3 - "$PRODUCT_DIR/overlay/frameworks/base/core/res/res/values/config.xml" "$PRODUCT_DIR/overlay/packages/SystemUI/res/values/colors.xml" "$PRODUCT_DIR/overlay/packages/apps/Launcher3/res/values/colors.xml" "$PRODUCT_DIR/overlay/packages/apps/Settings/res/values/colors.xml" "$PRODUCT_DIR/overlay/packages/SystemUI/res/values/config.xml" "$PRODUCT_DIR/overlay/packages/SystemUI/res-keyguard/values/colors.xml" <<'PY'
+python3 - "$PRODUCT_DIR/overlay/frameworks/base/core/res/res/values/config.xml" "$PRODUCT_DIR/overlay/packages/SystemUI/res/values/colors.xml" "$PRODUCT_DIR/overlay/packages/apps/Launcher3/res/values/colors.xml" "$PRODUCT_DIR/overlay/packages/apps/Settings/res/values/colors.xml" "$PRODUCT_DIR/overlay/packages/SystemUI/res/values/config.xml" <<'PY'
 import sys
 import xml.etree.ElementTree as ET
 
@@ -61,6 +60,8 @@ for name, expected in {
     "global_actions_lite_text": "#FFFFFFFF",
     "keyguard_shadow_color": "#99000000",
     "notification_guts_header_text_color": "#FFFFFFFF",
+    "bubbleHourHandColor": "#FFFFFFFF",
+    "bubbleMinuteHandColor": "#FFBDBDBD",
 }.items():
     assert systemui.get(name) == expected, (name, systemui.get(name))
 
@@ -107,9 +108,6 @@ tiles = qs.get("quick_settings_tiles_default", "").replace("\n", "").replace(" "
 assert tiles.startswith("internet,bt,flashlight,dnd"), tiles
 assert "screenrecord" in tiles and "location" in tiles and "hotspot" in tiles, tiles
 
-keyguard = resources(sys.argv[6])
-assert keyguard.get("bubbleHourHandColor") == "#FFFFFFFF", keyguard
-assert keyguard.get("bubbleMinuteHandColor") == "#FFBDBDBD", keyguard
 PY
 
 echo "KLAY native framework, SystemUI, Keyguard, Quick Settings, Launcher3, Settings, wallpaper, and boot animation integration tests passed."
